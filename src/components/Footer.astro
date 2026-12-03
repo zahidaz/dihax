@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import { linkedin } from '../site';
 
 const year = new Date().getFullYear();
 ---
@@ -8,9 +9,12 @@ const year = new Date().getFullYear();
 	<div class="shell inner">
 		<div class="brand">
 			<Logo tone="dark" />
-			<p>Security research for the hard problems.</p>
+			<p>Cybersecurity research company for the hard problems.</p>
 		</div>
-		<p class="legal">Based in Canada. &copy; {year} DIHAX</p>
+		<div class="meta">
+			<a href={linkedin} rel="noopener">LinkedIn</a>
+			<p>Based in Canada. &copy; {year} DIHAX</p>
+		</div>
 	</div>
 </footer>
 
@@ -36,7 +40,21 @@ const year = new Date().getFullYear();
 		font-size: 16px;
 	}
 
-	.legal {
+	.meta {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
 		font-size: 15px;
+	}
+
+	.meta a {
+		color: var(--on-dark);
+		font-weight: 600;
+	}
+
+	@media (min-width: 700px) {
+		.meta {
+			align-items: flex-end;
+		}
 	}
 </style>
