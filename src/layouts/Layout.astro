@@ -10,6 +10,22 @@ const {
 	description = 'DIHAX helps individuals, families, high-profile people and small businesses understand their digital risk, recover from compromise, and stay safe in the age of AI. Plain language. Privacy-first.',
 	noindex = false,
 } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const socialImage = new URL('/images/devices.jpg', Astro.site).href;
+const organization = {
+	'@context': 'https://schema.org',
+	'@type': 'ProfessionalService',
+	name: 'DIHAX',
+	url: Astro.site?.href,
+	description,
+	email: 'contact@dihax.com',
+	logo: new URL('/logo-transparent.png', Astro.site).href,
+	image: socialImage,
+	areaServed: 'CA',
+	address: { '@type': 'PostalAddress', addressCountry: 'CA' },
+	serviceType: 'Personal cybersecurity and privacy advisory',
+};
 ---
 
 <html lang="en">
@@ -23,8 +39,15 @@ const {
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:type" content="website" />
-		<meta property="og:url" content="https://dihax.com" />
+		<link rel="canonical" href={canonical} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:site_name" content="DIHAX" />
+		<meta property="og:image" content={socialImage} />
 		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={socialImage} />
+		{!noindex && <script type="application/ld+json" set:html={JSON.stringify(organization)} />}
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
