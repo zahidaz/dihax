@@ -1,114 +1,55 @@
 ---
+import Logo from './Logo.astro';
+
 const links = [
-	{ href: '/#audiences', label: 'Who we help' },
-	{ href: '/#ai', label: 'AI threats' },
-	{ href: '/#services', label: 'Services' },
-	{ href: '/#process', label: 'How it works' },
+	{ href: '/#mobile', label: 'Mobile security' },
+	{ href: '/#ai', label: 'AI security' },
+	{ href: '/#technology', label: 'Technology' },
+	{ href: '/#deliverables', label: 'What you get' },
 ];
 ---
 
-<header class="nav">
-	<div class="shell nav-inner">
-		<a href="/" class="brand" aria-label="DIHAX home">
-			<img src="/logo-transparent.png" alt="DIHAX" height="26" />
-			<span class="brand-tag">Cybersecurity &amp; privacy advisory</span>
-		</a>
-		<nav class="nav-links">
-			{links.map((link) => <a href={link.href}>{link.label}</a>)}
-		</nav>
-		<div class="nav-actions">
-			<a href="/#urgent" class="nav-urgent">Compromised?</a>
-			<a href="/#contact" class="btn btn-primary nav-cta">Book a free call</a>
-		</div>
-	</div>
+<header class="shell nav">
+	<a href="/" class="brand" aria-label="DIHAX home"><Logo /></a>
+	<nav aria-label="Main" class="links">
+		{links.map((link) => <a href={link.href}>{link.label}</a>)}
+		<a href="/#contact" class="btn btn-primary cta">Request an analysis</a>
+	</nav>
 </header>
 
 <style>
 	.nav {
-		position: sticky;
-		top: 0;
-		z-index: 50;
-		background: rgba(244, 245, 243, 0.82);
-		backdrop-filter: blur(14px);
-		border-bottom: 1px solid var(--line);
-	}
-
-	.nav-inner {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
-		height: 72px;
+		gap: 14px 32px;
+		padding: 22px 0;
 	}
 
 	.brand {
-		display: inline-flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 5px;
-		line-height: 1;
-		text-decoration: none;
-	}
-
-	.brand img {
-		display: block;
-	}
-
-	.brand-tag {
-		font-family: var(--mono);
-		font-size: 9.5px;
-		letter-spacing: 0.13em;
-		text-transform: uppercase;
-		color: var(--muted);
-	}
-
-	.nav-links {
-		display: flex;
-		gap: 32px;
-	}
-
-	.nav-links a {
-		font-size: 15px;
-		color: var(--muted);
-		text-decoration: none;
-		transition: color 0.2s ease;
-	}
-
-	.nav-links a:hover {
-		color: var(--ink);
-	}
-
-	.nav-actions {
 		display: flex;
 		align-items: center;
-		gap: 20px;
-	}
-
-	.nav-urgent {
-		font-family: var(--mono);
-		font-size: 14px;
-		color: var(--red);
+		min-height: 44px;
 		text-decoration: none;
-		transition: opacity 0.2s ease;
 	}
 
-	.nav-urgent:hover {
-		opacity: 0.7;
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 28px;
+		font-size: 16px;
+		font-weight: 500;
 	}
 
-	.nav-cta {
+	.links a:not(.cta) {
+		padding: 10px 0;
+		text-decoration: none;
+	}
+
+	.cta {
 		padding: 11px 20px;
-		font-size: 14px;
-	}
-
-	@media (max-width: 860px) {
-		.nav-links {
-			display: none;
-		}
-	}
-
-	@media (max-width: 480px) {
-		.nav-cta {
-			display: none;
-		}
+		border-radius: 0 14px 0 0;
 	}
 </style>

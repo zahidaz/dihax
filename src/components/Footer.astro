@@ -1,108 +1,42 @@
 ---
-import MapleLeaf from './MapleLeaf.astro';
+import Logo from './Logo.astro';
 
-const email = 'contact@dihax.com';
 const year = new Date().getFullYear();
-
-const links = [
-	{ href: '/#audiences', label: 'Who we help' },
-	{ href: '/#ai', label: 'AI threats' },
-	{ href: '/#services', label: 'Services' },
-	{ href: '/#process', label: 'How it works' },
-	{ href: '/#contact', label: 'Contact' },
-];
 ---
 
 <footer class="footer">
-	<div class="shell footer-inner">
-		<div class="footer-brand">
-			<img src="/logo-white-transparent.png" alt="DIHAX" height="30" />
-			<p>Personal cybersecurity & privacy advisory for individuals, families and small business.</p>
-			<a href={`mailto:${email}`} class="footer-email">{email}</a>
-			<p class="footer-location"><MapleLeaf size={15} /> Based in Canada</p>
+	<div class="shell inner">
+		<div class="brand">
+			<Logo tone="dark" />
+			<p>Mobile and AI security research.</p>
 		</div>
-		<nav class="footer-links">
-			{links.map((link) => <a href={link.href}>{link.label}</a>)}
-		</nav>
-	</div>
-	<div class="shell footer-bottom">
-		<span>© {year} DIHAX</span>
+		<p class="legal">Based in Canada. &copy; {year} DIHAX</p>
 	</div>
 </footer>
 
 <style>
 	.footer {
 		background: var(--ink);
-		color: #fff;
-		padding: 72px 0 32px;
+		color: var(--on-dark-muted);
 	}
 
-	.footer-inner {
+	.inner {
 		display: flex;
-		justify-content: space-between;
-		gap: 48px;
 		flex-wrap: wrap;
-		padding-bottom: 48px;
-		border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 24px 40px;
+		padding: 48px 0;
 	}
 
-	.footer-brand {
-		max-width: 360px;
-	}
-
-	.footer-brand p {
-		margin-top: 18px;
-		font-size: 15px;
-		color: rgba(255, 255, 255, 0.6);
-	}
-
-	.footer-email {
-		display: inline-block;
-		margin-top: 16px;
-		font-family: var(--mono);
-		font-size: 15px;
-		color: #fff;
-		text-decoration: none;
-		border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-	}
-
-	.footer-email:hover {
-		border-color: var(--red);
-	}
-
-	.footer-location {
-		margin-top: 18px;
-		display: flex;
-		align-items: center;
-		gap: 7px;
-		font-size: 14px;
-		color: rgba(255, 255, 255, 0.6);
-	}
-
-	.footer-links {
+	.brand {
 		display: flex;
 		flex-direction: column;
 		gap: 14px;
+		font-size: 16px;
 	}
 
-	.footer-links a {
+	.legal {
 		font-size: 15px;
-		color: rgba(255, 255, 255, 0.7);
-		text-decoration: none;
-		transition: color 0.2s ease;
-	}
-
-	.footer-links a:hover {
-		color: #fff;
-	}
-
-	.footer-bottom {
-		display: flex;
-		justify-content: space-between;
-		gap: 16px;
-		flex-wrap: wrap;
-		margin-top: 32px;
-		font-size: 13px;
-		color: rgba(255, 255, 255, 0.45);
 	}
 </style>

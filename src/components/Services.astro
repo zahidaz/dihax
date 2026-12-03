@@ -1,119 +1,229 @@
 ---
 const groups = [
 	{
-		label: 'Protect',
-		title: 'Lock down what you already have',
-		items: [
-			'Phones, laptops, and tablets set up securely',
-			'Home Wi-Fi, router, and smart devices',
-			'Passwords, two-factor, and breach monitoring',
-			'Privacy cleanup and data-broker removal',
+		id: 'mobile',
+		title: 'Mobile security',
+		summary: 'Android and iOS, below the layer that tools can read.',
+		services: [
+			{
+				name: 'Protected code analysis',
+				description:
+					'Commercial protectors, packers, virtualised code and closed native SDKs, taken apart.',
+				points: [
+					'Unpacking and devirtualisation',
+					'Anti-debug, anti-hook and environment checks defeated',
+					'A written account of what the protected code does',
+				],
+			},
+			{
+				name: 'Protection evaluation',
+				description:
+					'Your anti-tamper, anti-cheat or runtime protection measured against a real adversary, not a checklist.',
+				points: [
+					'The effort a skilled attacker needs to bypass it',
+					'The exact point where each layer gives way',
+					'Fixes ranked by the effort they add',
+				],
+			},
+			{
+				name: 'Evasive malware analysis',
+				description: 'For the samples that show a sandbox nothing.',
+				points: [
+					'Multi-stage and native payloads recovered',
+					'Anti-analysis logic documented',
+					'Indicators of compromise and detection logic',
+				],
+			},
+			{
+				name: 'Native vulnerability research',
+				description:
+					'Memory-safety and logic flaws in native libraries, parsers and the JNI boundary.',
+				points: [
+					'Fuzzing harnesses and root-cause analysis',
+					'Proof of exploitability, not a crash log',
+					'Support through coordinated disclosure',
+				],
+			},
 		],
 	},
 	{
-		label: 'Recover',
-		title: 'Handle the worst case, calmly',
-		items: [
-			'Rapid triage when you’ve been compromised',
-			'Account and identity recovery',
-			'Scam, fraud, and phishing response',
-			'Stalkerware and unwanted-tracking checks',
-		],
-	},
-	{
-		label: 'Stay ahead',
-		title: 'Keep up as threats change',
-		items: [
-			'AI scam and deepfake defense',
-			'Training for you, your family, or your team',
-			'Small business security and privacy compliance',
-			'Ongoing advisory and regular check-ins',
+		id: 'ai',
+		title: 'AI security',
+		summary: 'Beyond what an automated red-team run finds.',
+		services: [
+			{
+				name: 'On-device model security',
+				description:
+					'Models that ship inside apps and devices, where the attacker holds the hardware.',
+				points: [
+					'Recovery of encrypted and obfuscated models',
+					'Tampering and substitution at runtime',
+					'How long your model protection holds',
+				],
+			},
+			{
+				name: 'Agent sandbox testing',
+				description: 'For agents that execute code: whether they can get out.',
+				points: [
+					'Escapes from the execution sandbox',
+					'Tool and plug-in boundaries at the native level',
+					'Privileges that outlive the task',
+				],
+			},
+			{
+				name: 'AI supply chain analysis',
+				description: 'Model files, runtimes and native extensions you did not build.',
+				points: [
+					'Code execution through model formats and loaders',
+					'Behaviour of closed inference runtimes',
+					'Signs of tampering in the artefacts you ship',
+				],
+			},
+			{
+				name: 'Novel attack research',
+				description: 'Attacks on your architecture that are not in any test corpus yet.',
+				points: [
+					'Research scoped to your system',
+					'Working proofs of concept',
+					'Briefings for the team that has to defend it',
+				],
+			},
 		],
 	},
 ];
 ---
 
-<section id="services">
-	<div class="shell">
-		<div class="section-head">
-			<h2>What we actually help with.</h2>
-			<p>Start with a one-off assessment or stay on for ongoing support. The work falls into three areas.</p>
+<section id="services" class="services">
+	<div class="shell inner">
+		<div class="head">
+			<h2 class="section-title">Services</h2>
+			<p class="lede">
+				If a scanner or an AI assistant can answer it, you do not need us. This is the work that
+				is left.
+			</p>
 		</div>
-		<div class="grid">
-			{
-				groups.map((group) => (
-					<article class="group">
-						<span class="label">{group.label}</span>
+		{
+			groups.map((group) => (
+				<div id={group.id} class="group">
+					<div class="group-head">
 						<h3>{group.title}</h3>
-						<ul>
-							{group.items.map((item) => (
-								<li>{item}</li>
-							))}
-						</ul>
-					</article>
-				))
-			}
+						<p>{group.summary}</p>
+					</div>
+					<div class="cards">
+						{group.services.map((service) => (
+							<article class="card">
+								<h4>{service.name}</h4>
+								<p>{service.description}</p>
+								<ul>
+									{service.points.map((point) => (
+										<li>{point}</li>
+									))}
+								</ul>
+							</article>
+						))}
+					</div>
+				</div>
+			))
+		}
+		<div class="engagements">
+			<h3>Research engagements</h3>
+			<p>
+				Have a harder question about a device, its firmware or a target you can name? We also take
+				on research engagements and retainers.
+			</p>
 		</div>
 	</div>
 </section>
 
 <style>
-	.grid {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 24px;
+	.services {
+		background: var(--tint);
+	}
+
+	.inner {
+		display: flex;
+		flex-direction: column;
+		gap: 44px;
+		padding: 88px 0;
+	}
+
+	.head {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		max-width: 40em;
 	}
 
 	.group {
-		padding: 32px;
-		border: 1px solid var(--line);
-		border-radius: var(--radius-lg);
-	}
-
-	.label {
-		font-family: var(--mono);
-		font-size: 12px;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
-		color: var(--red);
-	}
-
-	.group h3 {
-		margin-top: 14px;
-		font-size: 21px;
-		font-weight: 600;
-		letter-spacing: -0.01em;
-	}
-
-	.group ul {
-		margin-top: 22px;
-		list-style: none;
 		display: flex;
 		flex-direction: column;
-		gap: 14px;
+		gap: 20px;
 	}
 
-	.group li {
-		position: relative;
-		padding-left: 22px;
-		font-size: 15px;
+	.group-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 6px 24px;
+	}
+
+	.group-head h3 {
+		font-size: 30px;
+		letter-spacing: -0.015em;
+	}
+
+	.group-head p,
+	.card p,
+	.engagements p {
 		color: var(--muted);
 	}
 
-	.group li::before {
-		content: '';
-		position: absolute;
-		left: 0;
-		top: 9px;
-		width: 6px;
-		height: 6px;
-		border-radius: 1px;
-		background: var(--ink);
+	.cards {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 16px;
 	}
 
-	@media (max-width: 900px) {
-		.grid {
-			grid-template-columns: 1fr;
-		}
+	.card {
+		flex: 1 1 440px;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		padding: 32px;
+		border-radius: var(--corner);
+		background: var(--panel);
+	}
+
+	.card h4 {
+		font-size: 25px;
+		letter-spacing: -0.01em;
+	}
+
+	.card ul {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		margin-top: 4px;
+		padding-left: 20px;
+	}
+
+	.engagements {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 10px 40px;
+		padding-top: 24px;
+		border-top: 2px solid var(--line);
+	}
+
+	.engagements h3 {
+		flex: 0 1 260px;
+		font-size: 22px;
+	}
+
+	.engagements p {
+		flex: 1 1 460px;
+		min-width: 0;
 	}
 </style>

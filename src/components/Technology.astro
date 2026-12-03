@@ -1,0 +1,107 @@
+---
+const strengths = [
+	{
+		title: 'Any platform',
+		body: 'One foundation for Android, iOS, Linux, Windows, macOS and embedded code.',
+	},
+	{
+		title: 'Exact',
+		body: 'Every result is reproducible, run after run and machine after machine.',
+	},
+	{
+		title: 'Machine speed',
+		body: 'Driven by AI agents as well as people, so analysis goes further than a team can by hand.',
+	},
+	{
+		title: 'Ours',
+		body: 'Designed and built in-house, and not available anywhere else.',
+	},
+];
+---
+
+<section id="technology" class="shell technology">
+	<div class="slab">
+		<div class="head">
+			<p class="label">Our technology</p>
+			<h2>Research at this depth needed tools that did not exist. So we built them.</h2>
+			<p class="summary">
+				Off-the-shelf tools stop where the hard problems start. DIHAX develops its own analysis
+				technology from the ground up, and it is the reason we can answer questions other teams
+				turn down.
+			</p>
+		</div>
+		<div class="strengths">
+			{
+				strengths.map((strength) => (
+					<div class="strength">
+						<h3>{strength.title}</h3>
+						<p>{strength.body}</p>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.technology {
+		padding-top: 88px;
+	}
+
+	.slab {
+		display: flex;
+		flex-direction: column;
+		gap: 40px;
+		padding: clamp(28px, 4vw, 64px);
+		border-radius: 0 36px 0 0;
+		background: var(--ink);
+		color: var(--on-dark);
+	}
+
+	.head {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		max-width: 46em;
+	}
+
+	.label {
+		font-weight: 600;
+		color: var(--blue-bright);
+	}
+
+	h2 {
+		font-size: clamp(30px, 3.8vw, 52px);
+		line-height: 1.08;
+		letter-spacing: -0.02em;
+	}
+
+	.summary {
+		font-size: 19px;
+	}
+
+	.summary,
+	.strength p {
+		color: var(--on-dark-muted);
+	}
+
+	.strengths {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 28px 36px;
+	}
+
+	.strength {
+		flex: 1 1 220px;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		padding-top: 18px;
+		border-top: 2px solid var(--blue-bright);
+	}
+
+	.strength h3 {
+		font-size: 23px;
+	}
+</style>

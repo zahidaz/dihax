@@ -1,0 +1,73 @@
+---
+const deliverables = [
+	{
+		title: 'Proof of concept',
+		body: 'Every finding ships with a reproducible proof of concept, not a line from a scanner.',
+	},
+	{
+		title: 'Root cause',
+		body: 'Each flaw is traced to the code or configuration that causes it and scored for severity.',
+	},
+	{
+		title: 'Remediation',
+		body: 'A concrete fix for each finding, ranked by risk, and a retest of the patched build.',
+	},
+];
+---
+
+<section id="deliverables" class="shell deliverables">
+	<div class="head">
+		<h2 class="section-title">What you get</h2>
+		<p class="lede">We report only what we can demonstrate.</p>
+	</div>
+	<div class="items">
+		{
+			deliverables.map((item) => (
+				<div class="item">
+					<h3>{item.title}</h3>
+					<p>{item.body}</p>
+				</div>
+			))
+		}
+	</div>
+</section>
+
+<style>
+	.deliverables {
+		display: flex;
+		flex-direction: column;
+		gap: 40px;
+		padding: 88px 0;
+	}
+
+	.head {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		max-width: 40em;
+	}
+
+	.items {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 32px 40px;
+	}
+
+	.item {
+		flex: 1 1 280px;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		padding-top: 20px;
+		border-top: 4px solid var(--blue);
+	}
+
+	.item h3 {
+		font-size: 25px;
+	}
+
+	.item p {
+		color: var(--muted);
+	}
+</style>

@@ -4,59 +4,47 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<Layout title="404 | Page Not Found | DIHAX" noindex={true}>
+<Layout title="Page not found | DIHAX" noindex={true}>
 	<Navbar />
-	<main class="error-page">
-		<div class="shell error-container">
-			<h1 class="error-code">404</h1>
-			<h2>Page not found</h2>
-			<p>The page you’re looking for doesn’t exist or has been moved.</p>
-			<div class="error-actions">
-				<a href="/" class="btn btn-primary">Go home</a>
-				<a href="/#contact" class="btn btn-secondary">Contact us</a>
-			</div>
+	<main class="shell error">
+		<h1>404</h1>
+		<h2>Page not found</h2>
+		<p class="lede">The page you are looking for does not exist or has been moved.</p>
+		<div class="actions">
+			<a href="/" class="btn btn-primary">Go home</a>
+			<a href="/#contact" class="text-link">Contact us</a>
 		</div>
 	</main>
 	<Footer />
 </Layout>
 
 <style>
-	.error-page {
+	.error {
 		display: flex;
-		align-items: center;
+		flex-direction: column;
+		align-items: flex-start;
 		justify-content: center;
-		padding: 140px 0 100px;
-		min-height: 70vh;
+		gap: 16px;
+		min-height: 60vh;
+		padding: 96px 0;
 	}
 
-	.error-container {
-		text-align: center;
-	}
-
-	.error-code {
-		font-family: var(--mono);
+	h1 {
 		font-size: clamp(80px, 14vw, 130px);
 		font-weight: 700;
 		line-height: 1;
+		color: var(--blue);
 	}
 
-	.error-container h2 {
-		margin-top: 16px;
+	h2 {
 		font-size: clamp(24px, 4vw, 32px);
-		font-weight: 600;
 	}
 
-	.error-container p {
-		margin-top: 12px;
-		font-size: 18px;
-		color: var(--muted);
-	}
-
-	.error-actions {
-		margin-top: 36px;
+	.actions {
 		display: flex;
-		gap: 14px;
-		justify-content: center;
 		flex-wrap: wrap;
+		align-items: center;
+		gap: 12px 16px;
+		margin-top: 20px;
 	}
 </style>

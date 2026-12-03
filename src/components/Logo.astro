@@ -1,0 +1,37 @@
+---
+interface Props {
+	tone?: 'light' | 'dark';
+}
+
+const { tone = 'light' } = Astro.props;
+---
+
+<span class:list={['logo', tone]}>
+	<span class="mark" aria-hidden="true"></span>
+	DIHAX
+</span>
+
+<style>
+	.logo {
+		display: inline-flex;
+		align-items: center;
+		gap: 10px;
+		font-size: 24px;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		line-height: 1;
+		color: var(--blue);
+	}
+
+	.logo.dark {
+		color: var(--blue-bright);
+	}
+
+	.mark {
+		display: block;
+		width: 1em;
+		height: 1em;
+		border: 5px solid currentColor;
+		border-radius: 0 9px 0 0;
+	}
+</style>

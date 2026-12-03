@@ -1,213 +1,103 @@
 ---
-const services = [
-	'Device & account security',
-	'Home & office network setup',
-	'Privacy & data removal',
-	'Compromise recovery & response',
-	'Training & ongoing advisory',
+const questions = [
+	'What does this protected library do once it unpacks itself?',
+	'How long does our anti-tamper hold against a skilled reverse engineer?',
+	'What is this sample hiding from our sandbox?',
+	'Is this crash in our native parser exploitable?',
+	'Can the encrypted model inside our app be recovered?',
 ];
 ---
 
-<section class="hero">
-	<div class="shell">
-		<article class="brief">
-			<div class="brief-body">
-				<div class="brief-main">
-					<h1 class="reveal" style="--i: 0">Cybersecurity help for <mark class="hl">real people</mark>.</h1>
-					<p class="brief-lede reveal" style="--i: 1">
-						DIHAX helps individuals, families, high-profile figures, and small businesses find the
-						gaps a real attacker would use, close them in plain steps, and know exactly what to do
-						if something goes wrong.
-					</p>
-					<div class="brief-actions reveal" style="--i: 2">
-						<a href="/#contact" class="btn btn-primary">Book a free first call</a>
-						<a href="/#process" class="btn btn-secondary">See how it works</a>
-					</div>
-				</div>
-				<aside class="brief-scope reveal" style="--i: 2">
-					<p class="scope-label"><mark>Our services</mark></p>
-					<ul>
-						{services.map((item) => <li>{item}</li>)}
-						<li class="more">and more, tailored to you</li>
-					</ul>
-				</aside>
-			</div>
-		</article>
+<section class="shell hero">
+	<div class="copy">
+		<h1>Know what your software really does.</h1>
+		<p class="intro">
+			DIHAX is a security research company. We take the problems that scanners, sandboxes and AI
+			assistants cannot answer: protected code, evasive malware and native flaws, in mobile apps
+			and AI systems.
+		</p>
+		<div class="actions">
+			<a href="/#contact" class="btn btn-primary">Request an analysis</a>
+			<a href="/#services" class="text-link">See the services</a>
+		</div>
+	</div>
+	<div class="panel">
+		<h2>Questions that reach us after the tools gave up</h2>
+		<ul>
+			{questions.map((question) => <li>{question}</li>)}
+		</ul>
+		<p class="answer">We answer with a proof of concept.</p>
 	</div>
 </section>
 
 <style>
 	.hero {
-		padding: 52px 0 96px;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 56px 72px;
+		padding: 64px 0 96px;
 	}
 
-	.brief {
-		background: var(--panel);
-		border: 1px solid var(--line);
-		border-radius: var(--radius-lg);
-		overflow: hidden;
-	}
-
-	.brief-body {
-		display: grid;
-		grid-template-columns: 1.35fr 0.85fr;
-	}
-
-	.brief-main {
-		padding: 60px 52px;
-		border-right: 1px solid var(--line);
+	.copy {
+		flex: 1 1 460px;
+		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 26px;
 	}
 
 	h1 {
-		font-size: clamp(38px, 5.4vw, 62px);
-		line-height: 1.03;
+		font-size: clamp(40px, 5.2vw, 68px);
+		line-height: 1.04;
 		letter-spacing: -0.025em;
-		max-width: 16ch;
 	}
 
-	.hl {
-		color: var(--ink);
-		background-color: transparent;
-		background-image: linear-gradient(rgba(213, 43, 30, 0.18), rgba(213, 43, 30, 0.18));
-		background-repeat: no-repeat;
-		background-position: 0 center;
-		background-size: 0% 86%;
-		border-radius: 3px;
-		padding: 0 0.1em;
-		margin: 0 -0.05em;
-		box-decoration-break: clone;
-		-webkit-box-decoration-break: clone;
-		animation: highlight 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-		animation-delay: 0.8s;
-	}
-
-	@keyframes highlight {
-		to {
-			background-size: 100% 86%;
-		}
-	}
-
-	.brief-lede {
-		margin-top: 26px;
-		font-size: 19px;
+	.intro {
+		max-width: 34em;
+		font-size: 20px;
+		line-height: 1.5;
 		color: var(--muted);
-		max-width: 50ch;
 	}
 
-	.brief-actions {
-		margin-top: 34px;
+	.actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 14px;
+		align-items: center;
+		gap: 12px 16px;
 	}
 
-	.brief-scope {
-		padding: 44px 40px;
-		background: var(--bg);
+	.panel {
+		flex: 1 1 380px;
+		min-width: 0;
+		max-width: 500px;
 		display: flex;
 		flex-direction: column;
-	}
-
-	.scope-label {
-		font-family: var(--mono);
-		font-size: 12px;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: var(--muted);
-	}
-
-	.scope-label mark {
-		background: rgba(213, 43, 30, 0.16);
-		color: var(--ink);
-		padding: 3px 8px;
-		border-radius: 3px;
-	}
-
-	.brief-scope ul {
-		margin-top: 12px;
-		list-style: none;
-	}
-
-	.brief-scope li {
-		display: flex;
-		align-items: center;
-		gap: 13px;
-		padding: 15px 0;
-		font-size: 15px;
-		border-bottom: 1px solid var(--line);
-	}
-
-	.brief-scope li:last-child {
-		border-bottom: none;
-	}
-
-	.brief-scope li.more {
-		color: var(--muted);
-		font-family: var(--mono);
-		font-size: 13px;
-	}
-
-	.brief-scope li.more::before {
-		content: '+';
-		width: auto;
-		height: auto;
-		background: transparent;
-		color: var(--red);
-		font-weight: 600;
-		font-size: 15px;
-		line-height: 1;
-	}
-
-	.brief-scope li::before {
-		content: '';
-		width: 6px;
-		height: 6px;
-		flex-shrink: 0;
+		gap: 14px;
+		padding: 28px 28px 20px;
+		border-radius: 0 36px 0 0;
 		background: var(--ink);
+		color: var(--on-dark);
 	}
 
-	.hero .reveal {
-		animation-delay: calc(var(--i, 0) * 90ms);
+	.panel h2 {
+		font-size: 19px;
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		.hl {
-			background-size: 100% 86%;
-			animation: none;
-		}
+	.panel ul {
+		list-style: none;
+		border-bottom: 1px solid var(--on-dark-line);
 	}
 
-	@media (max-width: 900px) {
-		.brief-body {
-			grid-template-columns: 1fr;
-		}
-
-		.brief-main {
-			padding: 44px 32px;
-			border-right: none;
-			border-bottom: 1px solid var(--line);
-		}
-
-		.brief-scope {
-			padding: 36px 32px;
-		}
-
-		h1 {
-			max-width: none;
-		}
+	.panel li {
+		padding: 14px 0;
+		border-top: 1px solid var(--on-dark-line);
+		font-size: 18px;
+		line-height: 1.35;
 	}
 
-	@media (max-width: 520px) {
-		.hero {
-			padding: 32px 0 64px;
-		}
-
-		.brief-main {
-			padding: 36px 24px;
-		}
-
-		.brief-lede {
-			font-size: 17px;
-		}
+	.answer {
+		font-weight: 600;
+		color: var(--blue-bright);
 	}
 </style>

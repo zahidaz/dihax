@@ -1,11 +1,11 @@
 # DIHAX
 
-Cybersecurity and IT infrastructure services in British Columbia.
+Website for DIHAX, a security research company based in Canada.
 
 ## Services
 
-- Cybersecurity (Penetration Testing, Mobile & Web Security, Reverse Engineering)
-- IT Support & Infrastructure
+- Mobile security: protected code analysis, protection evaluation, evasive malware analysis, native vulnerability research
+- AI security: on-device model security, agent sandbox testing, AI supply chain analysis, novel attack research
 
 ## Tech Stack
 
